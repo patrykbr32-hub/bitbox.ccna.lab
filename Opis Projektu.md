@@ -8,7 +8,7 @@ Projekt sieci małej firmy zbudowany i skonfigurowany od zera w Cisco Packet Tra
 
 ## Topologia
 
-![Topologia](img/topologia.png)
+![Topologia](Projekt%201.%20ROAS%20IMG.png)
 
 | Urządzenie | Model | Rola |
 |---|---|---|
@@ -130,7 +130,7 @@ ip access-list extended POOL2ex
 
 ## Weryfikacja
 
-Zrzuty: [SW1](img/SW1.png), [SW2](img/SW2.png)
+Zrzuty: [SW1](SW1%20IMG.png), [SW2](SW2%20IMG.png)
 
 - `show ip interface brief` (R1)
 - `show interfaces trunk` (SW1, SW2)
@@ -143,18 +143,6 @@ Zrzuty: [SW1](img/SW1.png), [SW2](img/SW2.png)
 - SSH z VLAN 99 (działa) i z Biura (odrzucone)
 
 ---
-
-## Pliki
-
-```
-bitbox.pkt            plik Packet Tracera
-configs/R1.txt        show running-config
-configs/SW1.txt
-configs/SW2.txt
-img/topologia.png
-img/SW1.png
-img/SW2.png
-```
 
 ## Możliwa rozbudowa
 - Drugi router (oddział) i OSPF, sumaryzacja tras
