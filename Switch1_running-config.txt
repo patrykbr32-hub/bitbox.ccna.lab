@@ -1,0 +1,207 @@
+!
+version 15.0
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+service password-encryption
+!
+hostname SW1
+!
+enable secret 5 $1$mERr$Bok4KDfVutXOJolNq009M/
+!
+!
+!
+ip ssh version 2
+no ip domain-lookup
+ip domain-name bitbox.local
+!
+username patryk secret 5 $1$mERr$Bok4KDfVutXOJolNq009M/
+!
+!
+ip dhcp snooping vlan 10,20,30
+no ip dhcp snooping information option
+ip dhcp snooping
+!
+spanning-tree mode pvst
+spanning-tree extend system-id
+!
+interface FastEthernet0/1
+ switchport access vlan 20
+ switchport mode access
+ switchport port-security
+ switchport port-security maximum 2
+ switchport port-security mac-address sticky 
+ switchport port-security violation restrict 
+ switchport port-security mac-address sticky 00D0.FFE4.34A8
+!
+interface FastEthernet0/2
+ switchport access vlan 20
+ switchport mode access
+ switchport port-security
+ switchport port-security maximum 2
+ switchport port-security mac-address sticky 
+ switchport port-security violation restrict 
+ switchport port-security mac-address sticky 0090.2150.A4E0
+!
+interface FastEthernet0/3
+ switchport access vlan 10
+ switchport mode access
+ switchport port-security
+ switchport port-security maximum 2
+ switchport port-security mac-address sticky 
+ switchport port-security violation restrict 
+ switchport port-security mac-address sticky 0090.0CEC.650E
+!
+interface FastEthernet0/4
+ switchport access vlan 10
+ switchport mode access
+ switchport port-security
+ switchport port-security maximum 2
+ switchport port-security mac-address sticky 
+ switchport port-security violation restrict 
+ switchport port-security mac-address sticky 0009.7C4C.1ED2
+!
+interface FastEthernet0/5
+ switchport access vlan 666
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/6
+ switchport access vlan 666
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/7
+ switchport access vlan 666
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/8
+ switchport access vlan 666
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/9
+ switchport access vlan 666
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/10
+ switchport access vlan 666
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/11
+ switchport access vlan 666
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/12
+ switchport access vlan 666
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/13
+ switchport access vlan 666
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/14
+ switchport access vlan 666
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/15
+ switchport access vlan 666
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/16
+ switchport access vlan 666
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/17
+ switchport access vlan 666
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/18
+ switchport access vlan 666
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/19
+ switchport access vlan 666
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/20
+ switchport access vlan 666
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/21
+ switchport access vlan 666
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/22
+ switchport access vlan 666
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/23
+ switchport access vlan 666
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/24
+ switchport access vlan 666
+ switchport mode access
+ shutdown
+!
+interface GigabitEthernet0/1
+ switchport trunk native vlan 100
+ switchport trunk allowed vlan 10,20,100
+ ip dhcp snooping trust
+ switchport mode trunk
+ switchport nonegotiate
+!
+interface GigabitEthernet0/2
+ switchport trunk native vlan 100
+ switchport trunk allowed vlan 99-100
+ switchport mode trunk
+ switchport nonegotiate
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+interface Vlan99
+ ip address 192.168.10.116 255.255.255.240
+!
+ip default-gateway 192.168.10.113
+!
+!
+!
+!
+access-list 1 permit 192.168.10.112 0.0.0.15
+line con 0
+ login local
+!
+line vty 0 4
+ access-class 1 in
+ login local
+ transport input ssh
+line vty 5
+ access-class 1 in
+ login local
+ transport input ssh
+line vty 6 15
+ login
+!
+!
+!
+!
+end
+
